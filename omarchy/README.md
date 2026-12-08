@@ -1,6 +1,6 @@
 # Personal Omarchy changes
 
-This directory saves three configuration files. Equal tiling comes from the
+This directory saves four configuration files. Equal tiling comes from the
 [omarchy-equal-tiling](https://github.com/r4lphio/omarchy-equal-tiling)
 Omarchy plugin. The existing cross-platform bootstrap stays unchanged. This
 separate command requires Python 3.9 or newer and skips systems without
@@ -8,8 +8,9 @@ Lua-configured Omarchy.
 
 | File | What it changes |
 | --- | --- |
-| `config/hypr/dotfiles.lua` | Keypad workspaces. |
+| `config/hypr/dotfiles.lua` | Keypad workspaces, and no Omarchy titlebar on Proton VPN. |
 | `config/hypr/monitors.lua` | Samsung G95NC at 7680x2160, 240 Hz, scale 1.2. Only with `--with-hardware`. |
+| `config/autostart/proton.vpn.app.gtk.desktop` | Starts Proton VPN at login. Skipped where Proton VPN is not installed. |
 | `config/uwsm/env.d/20-proton-keyring` | Proton VPN keeps its sign-in in `~/.config/Proton` instead of the keyring. See below. |
 
 From a normal clone of this repository on an installed Omarchy system:
@@ -74,6 +75,10 @@ desktop session. Proton then keeps its session in `~/.config/Proton` (mode
 login. A Proton VPN app that is already running keeps its old environment,
 so quit it before you sign in again. A Flatpak install does not read this
 file; it needs `flatpak override --user --env=PROTON_LOADER_OVERRIDES=keyring=json com.protonvpn.www`.
+
+To connect at login, also turn on **Connect at app startup** and **Start app
+minimized** in Proton VPN's settings. The app then starts hidden and connects
+shortly after login, not during early boot.
 
 Check after sign-in: `~/.config/Proton/keyring-*.json` exists, and the keyring
 has no `Proton` items. Remove the file when Omarchy ships a fixed
