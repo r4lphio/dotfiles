@@ -1,6 +1,6 @@
 # Personal Omarchy changes
 
-This directory saves three configuration files. Equal tiling comes from the
+This directory saves four configuration files. Equal tiling comes from the
 [omarchy-equal-tiling](https://github.com/r4lphio/omarchy-equal-tiling)
 Omarchy plugin. The existing cross-platform bootstrap stays unchanged. This
 separate command requires Python 3.9 or newer and skips systems without
@@ -11,6 +11,7 @@ Lua-configured Omarchy.
 | `config/hypr/dotfiles.lua` | Keypad workspaces and Right Alt dictation. |
 | `config/hypr/monitors.lua` | Samsung G95NC at 7680x2160, 240 Hz, scale 1.2. Only with `--with-hardware`. |
 | `config/voxtype/config.toml` | Push-to-talk through Hyprland, using the `base.en` model. |
+| `config/uwsm/env.d/20-proton-keyring` | Proton VPN keeps its sign-in in `~/.config/Proton` instead of the keyring. See below. |
 
 From a normal clone of this repository on an installed Omarchy system:
 
@@ -56,6 +57,27 @@ enabled through Omarchy's dictation setup. Terminal and tmux files are omitted
 because they match this machine's installed Omarchy defaults. Themes, wallpaper,
 bar plugins, and the custom lock screen are not part of this restore. The lock
 screen remains a separate optional project; no lock installation is performed here.
+
+## Proton VPN and the keyring
+
+Omarchy's keyring has no password, because the disk password is the sign-in.
+gnome-keyring 1:51.1 saves such a keyring as a plain file and does not save
+multi-line secrets correctly. Proton VPN stores its session as JSON with
+certificates. After the keyring restarts, its next save writes raw line
+breaks, and the boot after that cannot read the file: apps ask for a new
+keyring and all stored sign-ins are lost
+([omarchy#5105](https://github.com/omacom/omarchy/issues/5105)).
+
+`20-proton-keyring` sets `PROTON_LOADER_OVERRIDES="keyring=json"` for the
+desktop session. Proton then keeps its session in `~/.config/Proton` (mode
+700) and never writes to the keyring. The file takes effect at the next
+login. A Proton VPN app that is already running keeps its old environment,
+so quit it before you sign in again. A Flatpak install does not read this
+file; it needs `flatpak override --user --env=PROTON_LOADER_OVERRIDES=keyring=json com.protonvpn.www`.
+
+Check after sign-in: `~/.config/Proton/keyring-*.json` exists, and the keyring
+has no `Proton` items. Remove the file when Omarchy ships a fixed
+gnome-keyring ([omarchy-pkgs#248](https://github.com/omacom/omarchy-pkgs/pull/248)).
 
 Copied Omarchy configuration retains its notice in `LICENSE.omarchy`. No account
 credentials or monitor serial number are included.

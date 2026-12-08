@@ -1,0 +1,5 @@
+# Proton VPN: store the sign-in as JSON files in ~/.config/Proton (mode 700)
+# instead of gnome-keyring. Omarchy's passwordless keyring breaks when it saves
+# and reloads Proton's JSON secrets (gnome-keyring issue #147).
+# Undo: move this file out of env.d, then log out and back in.
+export PROTON_LOADER_OVERRIDES="keyring=json"

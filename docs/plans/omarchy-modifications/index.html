@@ -170,6 +170,12 @@
         <p class="source">Local project: <code>~/Work/omarchy-secure-screensaver/</code> · <a href="https://github.com/omacom/omarchy/discussions/2848#discussioncomment-18426635">Implementation and test results</a></p>
       </div></article>
       <article class="change"><div>
+        <h3>Proton VPN sign-in outside the keyring</h3>
+        <p>Proton VPN stores its session in <code>~/.config/Proton</code> instead of gnome-keyring. Its multi-line secrets corrupt Omarchy's passwordless keyring after a restart, and the next boot loses every stored sign-in.</p>
+        <p>One session variable, <code>PROTON_LOADER_OVERRIDES="keyring=json"</code>, selects Proton's own file storage. The keyring stays Omarchy's default. Remove the file when a fixed gnome-keyring ships.</p>
+        <p class="source">Saved source: <a href="https://github.com/r4lphio/dotfiles/blob/main/omarchy/config/uwsm/env.d/20-proton-keyring">20-proton-keyring</a> · Upstream: <a href="https://github.com/omacom/omarchy/issues/5105">issue #5105</a></p>
+      </div></article>
+      <article class="change"><div>
         <h3>Portable Omarchy restore</h3>
         <p>Added <code>python3 script/omarchy.py</code> as a separate restore command. Preview is the default; <code>--apply</code> installs the saved overrides and <code>--with-hardware</code> includes monitor settings.</p>
         <p>After the files, <code>--apply</code> adds and enables the <code>ralphsmith80.equal-tiling</code> plugin. The plugin downloads a pinned hy3 source revision, verifies its checksum, applies the patch, and compiles against local Hyprland headers. Restore includes backups, rollback, and checks for later local edits.</p>
@@ -187,6 +193,7 @@
         <li>Directional movement and keypad shortcuts</li>
         <li>Right Alt binding and Voxtype configuration</li>
         <li>Optional Samsung monitor settings</li>
+        <li>Proton VPN sign-in storage</li>
       </ul></div>
       <div><h3>Separate local setup</h3><ul>
         <li>Themes and wallpapers</li>
