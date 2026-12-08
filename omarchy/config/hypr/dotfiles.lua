@@ -1,9 +1,3 @@
--- Right Alt push-to-talk dictation: hold to record, release to transcribe.
-hl.unbind("Alt_R")
-o.bind("Alt_R", "Start dictation (push-to-talk)", "voxtype record start")
-hl.unbind("ALT + Alt_R")
-o.bind("ALT + Alt_R", "Stop dictation (push-to-talk)", "voxtype record stop", { release = true })
-
 -- Bind both keypad symbols so workspace shortcuts work with Num Lock on or off.
 -- Keypad 0 selects workspace 10, matching the number row.
 local keypad_navigation = { "KP_End", "KP_Down", "KP_Next", "KP_Left", "KP_Begin", "KP_Right", "KP_Home", "KP_Up", "KP_Prior", "KP_Insert" }

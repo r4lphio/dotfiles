@@ -1,6 +1,6 @@
 # Personal Omarchy changes
 
-This directory saves four configuration files. Equal tiling comes from the
+This directory saves three configuration files. Equal tiling comes from the
 [omarchy-equal-tiling](https://github.com/r4lphio/omarchy-equal-tiling)
 Omarchy plugin. The existing cross-platform bootstrap stays unchanged. This
 separate command requires Python 3.9 or newer and skips systems without
@@ -8,9 +8,8 @@ Lua-configured Omarchy.
 
 | File | What it changes |
 | --- | --- |
-| `config/hypr/dotfiles.lua` | Keypad workspaces and Right Alt dictation. |
+| `config/hypr/dotfiles.lua` | Keypad workspaces. |
 | `config/hypr/monitors.lua` | Samsung G95NC at 7680x2160, 240 Hz, scale 1.2. Only with `--with-hardware`. |
-| `config/voxtype/config.toml` | Push-to-talk through Hyprland, using the `base.en` model. |
 | `config/uwsm/env.d/20-proton-keyring` | Proton VPN keeps its sign-in in `~/.config/Proton` instead of the keyring. See below. |
 
 From a normal clone of this repository on an installed Omarchy system:
@@ -52,8 +51,9 @@ After login, run `hyprctl reload`, `hyprctl configerrors`, and `hyprctl plugin l
 Confirm hy3 is loaded, then check Super+Shift+arrows, Super+Alt+P, and Super+L
 with several windows.
 
-Voxtype and its `base.en` model must already be installed and its user service
-enabled through Omarchy's dictation setup. Terminal and tmux files are omitted
+Dictation uses Superwhisper's built-in setup, so the restore no longer saves
+the Right Alt Voxtype binding or its configuration. Git history keeps them.
+Terminal and tmux files are omitted
 because they match this machine's installed Omarchy defaults. Themes, wallpaper,
 bar plugins, and the custom lock screen are not part of this restore. The lock
 screen remains a separate optional project; no lock installation is performed here.
