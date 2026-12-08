@@ -128,10 +128,9 @@
         <p class="source">Upstream: <a href="https://github.com/omacom/omarchy/pull/11685">PR #11685</a></p>
       </div></article>
       <article class="change"><div>
-        <h3>Right Alt push-to-talk dictation</h3>
-        <p>Hold Right Alt to record with Voxtype, then release to transcribe. Uses the English <code>base.en</code> model, pauses media, and types the result with clipboard fallback.</p>
-        <p>Recordings can run for up to 120 seconds. Recording and transcription notifications are disabled.</p>
-        <p class="source">Saved source: <a href="https://github.com/r4lphio/dotfiles/blob/main/omarchy/config/voxtype/config.toml">Voxtype configuration</a></p>
+        <h3>Dictation through Superwhisper</h3>
+        <p>Dictation uses Superwhisper's built-in setup. The earlier Right Alt push-to-talk binding with Voxtype is retired and no longer restored.</p>
+        <p class="source">Earlier source: <a href="https://github.com/r4lphio/dotfiles/blob/377efdf/omarchy/config/voxtype/config.toml">Voxtype configuration</a> (Git history)</p>
       </div></article>
       <article class="change"><div>
         <h3>Samsung ultrawide display setup</h3>
@@ -191,7 +190,6 @@
       <div><h3>Saved in the restore</h3><ul>
         <li>Equal tiling, through the equal-tiling plugin</li>
         <li>Directional movement and keypad shortcuts</li>
-        <li>Right Alt binding and Voxtype configuration</li>
         <li>Optional Samsung monitor settings</li>
         <li>Proton VPN sign-in storage</li>
       </ul></div>
@@ -202,7 +200,7 @@
         <li>Protected lock and idle plugins</li>
       </ul></div>
     </div>
-    <p class="note">Voxtype, its model, and its user service must already be installed and configured. The restore does not install packages or enable services. Personal shell plugins need upstream fixes and compatibility updates applied separately.</p>
+    <p class="note">The restore does not install packages or enable services. Personal shell plugins need upstream fixes and compatibility updates applied separately.</p>
   </section>
 
   <section id="sources">
