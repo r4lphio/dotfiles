@@ -1,3 +1,6 @@
+-- Proton VPN draws its own header, so skip Omarchy's titlebar on it.
+hl.window_rule({ match = { class = "^proton\\.vpn\\.app\\.gtk$" }, ["hyprbars:no_bar"] = true })
+
 -- Bind both keypad symbols so workspace shortcuts work with Num Lock on or off.
 -- Keypad 0 selects workspace 10, matching the number row.
 local keypad_navigation = { "KP_End", "KP_Down", "KP_Next", "KP_Left", "KP_Begin", "KP_Right", "KP_Home", "KP_Up", "KP_Prior", "KP_Insert" }

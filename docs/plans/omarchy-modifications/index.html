@@ -172,6 +172,7 @@
         <h3>Proton VPN sign-in outside the keyring</h3>
         <p>Proton VPN stores its session in <code>~/.config/Proton</code> instead of gnome-keyring. Its multi-line secrets corrupt Omarchy's passwordless keyring after a restart, and the next boot loses every stored sign-in.</p>
         <p>One session variable, <code>PROTON_LOADER_OVERRIDES="keyring=json"</code>, selects Proton's own file storage. The keyring stays Omarchy's default. Remove the file when a fixed gnome-keyring ships.</p>
+        <p>Proton VPN also starts minimized at login and connects, and it keeps only its own header instead of a second Omarchy titlebar.</p>
         <p class="source">Saved source: <a href="https://github.com/r4lphio/dotfiles/blob/main/omarchy/config/uwsm/env.d/20-proton-keyring">20-proton-keyring</a> · Upstream: <a href="https://github.com/omacom/omarchy/issues/5105">issue #5105</a></p>
       </div></article>
       <article class="change"><div>
